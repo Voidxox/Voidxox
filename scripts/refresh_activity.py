@@ -9,13 +9,13 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "https://github.com/Voidxox"
 PROJECTS = (("void-pulse", "Void Pulse"), ("coast-flight", "Coast Flight"))
-PALETTE = ("#e2e5ec", "#bccbf9", "#7b9bf1", "#436bdd", "#1c3fbb")
+PALETTE = ("#e2ceb0", "#efad88", "#db6845", "#ae3424", "#711910")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
 
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "Voidxox public profile updater"})
+    request = Request(url, headers={"User-Agent": "Voidxox public profile updater", "Accept-Language": "en-US"})
     with urlopen(request, timeout=25) as response:
         return response.read().decode("utf-8")
 
@@ -56,37 +56,49 @@ def contribution_graph():
         '<svg xmlns="http://www.w3.org/2000/svg" width="880" height="223" viewBox="0 0 880 223" role="img" aria-labelledby="title desc">',
         '  <title id="title">GitHub contribution overview</title>',
         f'  <desc id="desc">{total} contributions across {active} active days, {first} through {days[-1][0]}. Color shows the intensity of activity per day.</desc>',
-        '  <rect x=".5" y=".5" width="879" height="222" rx="14" fill="#f6f4ef" stroke="#dedfdc"/>',
-        '  <g font-family="system-ui, sans-serif" fill="#17264d">',
-        f'    <text x="20" y="51" font-size="31" font-weight="720">{total}</text>',
-        '    <text x="20" y="72" font-size="13">contributions in the last year</text>',
-        f'    <text x="270" y="51" font-size="31" font-weight="720">{active}</text>',
-        '    <text x="270" y="72" font-size="13">active days</text>',
-        '    <path d="M20 87H860" stroke="#dedfdc"/>',
+        '  <defs>',
+        '    <pattern id="ink-dots" width="5" height="5" patternUnits="userSpaceOnUse">',
+        '      <circle cx="1" cy="1" r=".65" fill="#f4e3c3" opacity=".34"/>',
+        '    </pattern>',
+        '    <clipPath id="frame"><rect x="1" y="1" width="878" height="221" rx="3"/></clipPath>',
+        '  </defs>',
+        '  <g clip-path="url(#frame)">',
+        '    <rect width="880" height="223" fill="#f4e3c3"/>',
+        '    <path d="M0 0H880V85H0Z" fill="#211b18"/>',
+        '    <path d="M0 0H236L223 85H0Z" fill="#a32218"/>',
+        '    <path d="M652 0H880V85H608Z" fill="url(#ink-dots)" opacity=".75"/>',
+        '    <path d="M0 85H880" stroke="#211b18" stroke-width="3"/>',
+        '  </g>',
+        '  <rect x="1" y="1" width="878" height="221" rx="3" fill="none" stroke="#35231c" stroke-width="2"/>',
+        '  <g font-family="system-ui, sans-serif" fill="#211b18">',
+        f'    <text x="20" y="48" fill="#fff3db" font-size="35" font-weight="800">{total}</text>',
+        '    <text x="20" y="69" fill="#fff3db" font-size="13">contributions in the last year</text>',
+        f'    <text x="267" y="48" fill="#fff3db" font-size="35" font-weight="800">{active}</text>',
+        '    <text x="267" y="69" fill="#fff3db" font-size="13">active days</text>',
     ]
     for day, level in days:
         week, weekday = divmod((day - sunday).days, 7)
         x = 65 + 14.7 * week
         y = 115 + 11.5 * weekday
         if day.day == 1 and week < 52 and (day - first).days >= 6:
-            parts.append(f'    <text x="{x:.1f}" y="107" font-size="11" fill="#465779">{MONTHS[day.month - 1]}</text>')
+            parts.append(f'    <text x="{x:.1f}" y="107" font-size="11" fill="#5b382b">{MONTHS[day.month - 1]}</text>')
         parts.append(f'    <rect x="{x:.1f}" y="{y:.1f}" width="11.5" height="8.5" rx="1.6" fill="{PALETTE[level]}"/>')
 
     parts.extend([
-        '    <text x="21" y="134" font-size="11" fill="#465779">Mon</text>',
-        '    <text x="21" y="157" font-size="11" fill="#465779">Wed</text>',
-        '    <text x="21" y="180" font-size="11" fill="#465779">Fri</text>',
-        f'    <text x="65" y="210" font-size="11" fill="#465779">{first} / {days[-1][0]}</text>',
-        '    <text x="727" y="210" font-size="11" fill="#465779">Less</text>',
+        '    <text x="21" y="134" font-size="11" fill="#5b382b">Mon</text>',
+        '    <text x="21" y="157" font-size="11" fill="#5b382b">Wed</text>',
+        '    <text x="21" y="180" font-size="11" fill="#5b382b">Fri</text>',
+        f'    <text x="65" y="210" font-size="11" fill="#5b382b">{first} / {days[-1][0]}</text>',
+        '    <text x="727" y="210" font-size="11" fill="#5b382b">Less</text>',
     ])
     for i, color in enumerate(PALETTE):
         parts.append(f'    <rect x="{755 + 13 * i}" y="201" width="10" height="9" rx="1.5" fill="{color}"/>')
-    parts.extend(['    <text x="826" y="210" font-size="11" fill="#465779">More</text>', '  </g>', '</svg>'])
+    parts.extend(['    <text x="826" y="210" font-size="11" fill="#5b382b">More</text>', '  </g>', '</svg>'])
     return "\n".join(parts) + "\n"
 
 
 def recent_commits():
-    sections = []
+    rows = []
     for repo, display_name in PROJECTS:
         repo_url = f"{PROFILE}/{repo}"
         feed = ElementTree.fromstring(fetch(f"{repo_url}/commits/main.atom"))
@@ -94,7 +106,6 @@ def recent_commits():
         if not entries:
             raise ValueError(f"GitHub did not return commits for {repo}.")
 
-        lines = [f"**[{display_name}]({repo_url}/commits/main)**", ""]
         for entry in entries:
             subject = " ".join(entry.findtext("a:title", namespaces=ATOM).split())
             url = entry.find("a:link", ATOM).get("href")
@@ -102,9 +113,15 @@ def recent_commits():
             commit_day = date.fromisoformat(updated[:10])
             if not re.fullmatch(rf"{re.escape(repo_url)}/commit/[0-9a-f]{{40}}", url) or not subject:
                 raise ValueError(f"Unexpected commit entry in {repo}.")
-            lines.append(f'- {commit_day} · <a href="{url}">{escape(subject)}</a>')
-        sections.append("\n".join(lines))
-    return "\n\n".join(sections)
+            safe_subject = escape(subject).replace("|", "&#124;")
+            rows.append((
+                updated,
+                f'| {commit_day} | [{display_name}]({repo_url}/commits/main) | <a href="{url}">{safe_subject}</a> |',
+            ))
+
+    table = ["| 日期 | 项目 | 提交 |", "| --- | --- | --- |"]
+    table.extend(row for _, row in sorted(rows, reverse=True))
+    return "\n".join(table)
 
 
 if __name__ == "__main__":
