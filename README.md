@@ -29,9 +29,17 @@
 
 ## 技术栈
 
-| 前端开发 | 图形与音频 |
-| --- | --- |
-| `TypeScript` · `Vue` · `React` · `Vite` | `Three.js` · `Web Audio` |
+<table width="100%">
+  <thead>
+    <tr><th width="50%" align="left">前端开发</th><th width="50%" align="left">图形与音频</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>TypeScript</code> · <code>Vue</code> · <code>React</code> · <code>Vite</code></td>
+      <td><code>Three.js</code> · <code>Web Audio</code></td>
+    </tr>
+  </tbody>
+</table>
 
 ## 贡献概览
 
@@ -45,12 +53,15 @@
 
 <!-- recent-commits:start -->
 
-| 日期 | 项目 | 提交 |
-| --- | --- | --- |
-| 2026-11-24 | [Void Pulse](https://github.com/Voidxox/void-pulse/commits/main) | <a href="https://github.com/Voidxox/void-pulse/commit/f6dc016ba00cfc5fb60b04950935765dbfaf6055">chore: sync local changes before cross-device handoff</a> |
-| 2026-09-10 | [Coast Flight](https://github.com/Voidxox/coast-flight/commits/main) | <a href="https://github.com/Voidxox/coast-flight/commit/d0991f0f21526e02c41bf53f57db75f92e380b85">更新 README 为成都市区低空培训</a> |
-| 2026-09-10 | [Coast Flight](https://github.com/Voidxox/coast-flight/commits/main) | <a href="https://github.com/Voidxox/coast-flight/commit/cab0f18dd122d9dac888a8231061b1dcc1e91ada">&quot;成都市区低空空域数字孪生培训初版&quot;</a> |
-| 2026-08-10 | [Void Pulse](https://github.com/Voidxox/void-pulse/commits/main) | <a href="https://github.com/Voidxox/void-pulse/commit/82efb3ff5b6550cb4ef056229eb6571e047911b3">Ignore Vercel local config and keep Void Pulse branding ready for deploy</a> |
+<table width="100%">
+<thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>
+<tbody>
+<tr><td>2026-11-24</td><td><a href="https://github.com/Voidxox/void-pulse/commits/main">Void Pulse</a></td><td><a href="https://github.com/Voidxox/void-pulse/commit/f6dc016ba00cfc5fb60b04950935765dbfaf6055">chore: sync local changes before cross-device handoff</a></td></tr>
+<tr><td>2026-09-10</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/d0991f0f21526e02c41bf53f57db75f92e380b85">更新 README 为成都市区低空培训</a></td></tr>
+<tr><td>2026-09-10</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/cab0f18dd122d9dac888a8231061b1dcc1e91ada">&quot;成都市区低空空域数字孪生培训初版&quot;</a></td></tr>
+<tr><td>2026-08-10</td><td><a href="https://github.com/Voidxox/void-pulse/commits/main">Void Pulse</a></td><td><a href="https://github.com/Voidxox/void-pulse/commit/82efb3ff5b6550cb4ef056229eb6571e047911b3">Ignore Vercel local config and keep Void Pulse branding ready for deploy</a></td></tr>
+</tbody>
+</table>
 
 <!-- recent-commits:end -->
 

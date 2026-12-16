@@ -113,14 +113,20 @@ def recent_commits():
             commit_day = date.fromisoformat(updated[:10])
             if not re.fullmatch(rf"{re.escape(repo_url)}/commit/[0-9a-f]{{40}}", url) or not subject:
                 raise ValueError(f"Unexpected commit entry in {repo}.")
-            safe_subject = escape(subject).replace("|", "&#124;")
+            safe_subject = escape(subject)
             rows.append((
                 updated,
-                f'| {commit_day} | [{display_name}]({repo_url}/commits/main) | <a href="{url}">{safe_subject}</a> |',
+                f'<tr><td>{commit_day}</td><td><a href="{repo_url}/commits/main">{display_name}</a></td>'
+                f'<td><a href="{url}">{safe_subject}</a></td></tr>',
             ))
 
-    table = ["| 日期 | 项目 | 提交 |", "| --- | --- | --- |"]
+    table = [
+        '<table width="100%">',
+        '<thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>',
+        '<tbody>',
+    ]
     table.extend(row for _, row in sorted(rows, reverse=True))
+    table.extend(["</tbody>", "</table>"])
     return "\n".join(table)
 
 
