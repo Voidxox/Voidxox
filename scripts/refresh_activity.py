@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from textwrap import wrap
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import re
@@ -97,6 +98,36 @@ def contribution_graph():
     return "\n".join(parts) + "\n"
 
 
+def commit_panel(project, day, subject, accent):
+    # Preserve the full commit title in the accessible text and compact text view.
+    width = 52 if subject.isascii() else 25
+    lines = wrap(subject, width=width, max_lines=2, placeholder="…")
+    positions = (54,) if len(lines) == 1 else (39, 67)
+    title = "\n".join(
+        f'  <text x="236" y="{y}" font-size="24" font-weight="700">{escape(line)}</text>'
+        for y, line in zip(positions, lines, strict=True)
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="89" viewBox="0 0 880 89" role="img" aria-labelledby="desc">
+  <title id="desc">{escape(project)} · {day} · {escape(subject)}</title>
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".75" fill="{accent}" opacity=".38"/>
+    </pattern>
+  </defs>
+  <path d="M1 1H879V88H1Z" fill="#f4e3c3"/>
+  <path d="M1 1H225L201 88H1Z" fill="{accent}"/>
+  <path d="M796 1H879V88H760Z" fill="url(#dots)" opacity=".55"/>
+  <path d="M1 1H879V88H1Z" fill="none" stroke="#281c17" stroke-width="2"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#241914">
+    <text x="22" y="39" fill="#fff1d7" font-size="22" font-weight="800">{escape(project)}</text>
+    <text x="22" y="63" fill="#fff1d7" font-size="16" font-weight="560" letter-spacing=".5">{day}</text>
+{title}
+  </g>
+  <path d="M840 54l15-15m-11 0h11v11" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''
+
+
 def recent_commits():
     rows = []
     for repo, display_name in PROJECTS:
@@ -113,26 +144,33 @@ def recent_commits():
             commit_day = date.fromisoformat(updated[:10])
             if not re.fullmatch(rf"{re.escape(repo_url)}/commit/[0-9a-f]{{40}}", url) or not subject:
                 raise ValueError(f"Unexpected commit entry in {repo}.")
-            safe_subject = escape(subject)
-            rows.append((
-                updated,
-                f'<tr><td>{commit_day}</td><td><a href="{repo_url}/commits/main">{display_name}</a></td>'
-                f'<td><a href="{url}">{safe_subject}</a></td></tr>',
-            ))
+            rows.append((updated, commit_day, display_name, repo_url, url, subject))
 
+    panels = []
+    assets = {}
     table = [
         '<table width="100%">',
         '<thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>',
         '<tbody>',
     ]
-    table.extend(row for _, row in sorted(rows, reverse=True))
+    for index, (_, day, project, repo_url, url, subject) in enumerate(sorted(rows, reverse=True), start=1):
+        filename = f"commit-{index:02}.svg"
+        accent = "#a32218" if project == "Void Pulse" else "#3b251f"
+        assets[filename] = commit_panel(project, day, subject, accent)
+        alt = escape(f"{project} · {day} · {subject}")
+        panels.append(f'<p><a href="{url}"><img src="./assets/{filename}" alt="{alt}" width="100%" /></a></p>')
+        table.append(
+            f'<tr><td>{day}</td><td><a href="{repo_url}/commits/main">{project}</a></td>'
+            f'<td><a href="{url}">{escape(subject)}</a></td></tr>'
+        )
     table.extend(["</tbody>", "</table>"])
-    return "\n".join(table)
+    text_view = ['<details>', '<summary>展开提交记录文字版</summary>', '', *table, '', '</details>']
+    return "\n".join([*panels, "", *text_view]), assets
 
 
 if __name__ == "__main__":
     chart = contribution_graph()
-    commits = recent_commits()
+    commits, commit_assets = recent_commits()
     readme = ROOT / "README.md"
     old_readme = readme.read_text(encoding="utf-8")
     start = "<!-- recent-commits:start -->"
@@ -143,4 +181,10 @@ if __name__ == "__main__":
     before = old_readme.split(start, 1)[0]
     after = old_readme.split(end, 1)[1]
     readme.write_text(f"{before}{start}\n\n{commits}\n\n{end}{after}", encoding="utf-8", newline="\n")
-    (ROOT / "assets" / "contributions.svg").write_text(chart, encoding="utf-8", newline="\n")
+    assets = ROOT / "assets"
+    (assets / "contributions.svg").write_text(chart, encoding="utf-8", newline="\n")
+    for filename, image in commit_assets.items():
+        (assets / filename).write_text(image, encoding="utf-8", newline="\n")
+    for previous in assets.glob("commit-0[1-4].svg"):
+        if previous.name not in commit_assets:
+            previous.unlink()

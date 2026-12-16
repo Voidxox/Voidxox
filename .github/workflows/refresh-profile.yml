@@ -30,6 +30,7 @@ jobs:
       - name: Commit updated activity
         run: |
           git add README.md assets/contributions.svg
+          git add -A -- 'assets/commit-0[1-4].svg'
           if git diff --staged --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

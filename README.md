@@ -53,6 +53,14 @@
 
 <!-- recent-commits:start -->
 
+<p><a href="https://github.com/Voidxox/void-pulse/commit/f6dc016ba00cfc5fb60b04950935765dbfaf6055"><img src="./assets/commit-01.svg" alt="Void Pulse · 2026-11-24 · chore: sync local changes before cross-device handoff" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/coast-flight/commit/d0991f0f21526e02c41bf53f57db75f92e380b85"><img src="./assets/commit-02.svg" alt="Coast Flight · 2026-09-10 · 更新 README 为成都市区低空培训" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/coast-flight/commit/cab0f18dd122d9dac888a8231061b1dcc1e91ada"><img src="./assets/commit-03.svg" alt="Coast Flight · 2026-09-10 · &quot;成都市区低空空域数字孪生培训初版&quot;" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/void-pulse/commit/82efb3ff5b6550cb4ef056229eb6571e047911b3"><img src="./assets/commit-04.svg" alt="Void Pulse · 2026-08-10 · Ignore Vercel local config and keep Void Pulse branding ready for deploy" width="100%" /></a></p>
+
+<details>
+<summary>展开提交记录文字版</summary>
+
 <table width="100%">
 <thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>
 <tbody>
@@ -62,6 +70,8 @@
 <tr><td>2026-08-10</td><td><a href="https://github.com/Voidxox/void-pulse/commits/main">Void Pulse</a></td><td><a href="https://github.com/Voidxox/void-pulse/commit/82efb3ff5b6550cb4ef056229eb6571e047911b3">Ignore Vercel local config and keep Void Pulse branding ready for deploy</a></td></tr>
 </tbody>
 </table>
+
+</details>
 
 <!-- recent-commits:end -->
 
