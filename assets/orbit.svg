@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="314" viewBox="0 0 880 314" role="img" aria-labelledby="title desc">
+  <title id="title">Voidxox</title>
+  <desc id="desc">Frontend engineer, creative coding and side projects. A luminous wireframe sphere and its orbit.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#11102b"/><stop offset=".52" stop-color="#090d1d"/><stop offset="1" stop-color="#061821"/>
+    </linearGradient>
+    <linearGradient id="spectral" x2="1" y2=".75">
+      <stop stop-color="#be93ff"/><stop offset=".47" stop-color="#8584ff"/><stop offset="1" stop-color="#56f5e0"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x2="1" y2=".55">
+      <stop stop-color="#fff"/><stop offset=".66" stop-color="#ded2ff"/><stop offset="1" stop-color="#9ca7ff"/>
+    </linearGradient>
+    <radialGradient id="atmosphere">
+      <stop stop-color="#5430a7" stop-opacity=".33"/><stop offset=".57" stop-color="#214398" stop-opacity=".21"/><stop offset="1" stop-color="#18499b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx=".35" cy=".24" r=".8">
+      <stop stop-color="#423077"/><stop offset=".50" stop-color="#1f1f4a"/><stop offset="1" stop-color="#081d29"/>
+    </radialGradient>
+    <radialGradient id="moon-glow">
+      <stop stop-color="#dcfff9" stop-opacity=".9"/><stop offset=".38" stop-color="#65ffdf" stop-opacity=".5"/><stop offset="1" stop-color="#65ffdf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 H 0 V 30" fill="none" stroke="#b1bbff" stroke-opacity=".10"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="878" height="312" rx="22"/></clipPath>
+    <clipPath id="globe"><circle cx="666" cy="153" r="87"/></clipPath>
+    <filter id="glow" x="-.35" y="-.35" width="1.7" height="1.7">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .satellite { animation: orbit 13s linear infinite; }
+        .orbit-trace { animation: trace 13s linear infinite; }
+        .star { animation: twinkle 6s ease-in-out infinite alternate; }
+        .late { animation-delay: -3s; }
+      }
+      @keyframes orbit { to { transform: rotate(360deg); } }
+      @keyframes trace { to { stroke-dashoffset: -100; } }
+      @keyframes twinkle { from { opacity: .36; } to { opacity: .95; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="880" height="314" fill="url(#background)"/>
+    <path d="M464 0H880V314H376Z" fill="url(#grid)"/>
+    <ellipse cx="663" cy="151" rx="252" ry="174" fill="url(#atmosphere)"/>
+    <g fill="none" stroke-width="1">
+      <path d="M28 56V28H56M824 28H852V56M852 258V286H824M56 286H28V258" stroke="#8f86ce" opacity=".52"/>
+      <path d="M28 72v10m0 150v10m824-170v10m0 150v10M72 28h10m716 0h10M72 286h10m716 0h10" stroke="#8f86ce" opacity=".35"/>
+      <path d="M497 153h326M666 36v234" stroke="#7185b5" opacity=".28" stroke-dasharray="2 7"/>
+      <path d="M521 136v34m16-50v66m258-66v66m16-50v34" stroke="#7a85bd" opacity=".19"/>
+      <circle cx="666" cy="153" r="113" stroke="#7793c9" opacity=".24" stroke-dasharray="2 6"/>
+      <circle cx="666" cy="153" r="121" stroke="#7793c9" opacity=".14"/>
+    </g>
+    <g fill="#c5c5fb" opacity=".64">
+      <circle cx="568" cy="50" r="1.5"/><circle cx="771" cy="46" r="1.1"/><circle cx="819" cy="110" r="1.4"/>
+      <circle cx="537" cy="232" r="1.5"/><circle cx="788" cy="252" r="1.45"/><circle cx="587" cy="273" r="1.1"/>
+      <circle cx="478" cy="197" r="1.2"/><circle cx="499" cy="80" r="1.2"/>
+    </g>
+    <path class="star" d="M756 61l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Z" fill="#dac9ff"/>
+    <path class="star late" d="M804 210l1.4 4.5 4.5 1.4-4.5 1.4-1.4 4.5-1.4-4.5-4.5-1.4 4.5-1.4Z" fill="#8ffff0"/>
+    <g transform="translate(666 153) rotate(-26)" fill="none" stroke="url(#spectral)">
+      <ellipse rx="151" ry="61" opacity=".4"/>
+      <ellipse rx="162" ry="67" opacity=".26" stroke-dasharray="2 6"/>
+    </g>
+    <circle cx="666" cy="153" r="87" fill="none" stroke="url(#spectral)" stroke-width="5" opacity=".50" filter="url(#glow)"/>
+    <circle cx="666" cy="153" r="87" fill="url(#planet)" stroke="url(#spectral)" stroke-width="1.4"/>
+    <g clip-path="url(#globe)">
+      <g transform="rotate(-26 666 153)" fill="none" stroke="url(#spectral)" stroke-width="1">
+        <g opacity=".58">
+          <ellipse cx="666" cy="153" rx="68" ry="87"/>
+          <ellipse cx="666" cy="153" rx="43" ry="87"/>
+          <ellipse cx="666" cy="153" rx="18" ry="87"/>
+          <path d="M666 66V240"/>
+        </g>
+        <g opacity=".55">
+          <path d="M 583 127 Q 666 176 749 127 M 579 153 Q 666 214 753 153 M 584 182 Q 666 232 748 182 M 602 208 Q 666 243 730 208 M 601 96 Q 666 130 731 96"/>
+          <path d="M 614 84 Q 666 106 718 84" opacity=".64"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(666 153) rotate(-26)" fill="none">
+      <path d="M-151 0A151 61 0 0 0 151 0" stroke="url(#spectral)" stroke-width="3" opacity=".62" filter="url(#glow)"/>
+      <path d="M-151 0A151 61 0 0 0 151 0" stroke="url(#spectral)" stroke-width="1.45" opacity=".91"/>
+      <ellipse class="orbit-trace" rx="151" ry="61" pathLength="100" stroke="#a8fff5" stroke-width="1.4" stroke-dasharray="6 94" opacity=".68"/>
+      <g transform="scale(1 .404)">
+        <g class="satellite">
+          <circle cx="151" r="14" fill="url(#moon-glow)"/>
+          <circle cx="151" r="4.5" fill="#dcfff9"/>
+        </g>
+      </g>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+      <path d="M57 92h42" stroke="url(#spectral)" stroke-width="2"/>
+      <text x="57" y="117" fill="#c3b5f4" font-size="14" font-weight="700" letter-spacing="2.6">FRONTEND ENGINEER</text>
+      <text x="50" y="197" fill="url(#wordmark)" font-size="98" font-weight="700" letter-spacing="-7">voidxox</text>
+      <text x="57" y="233" fill="#c0c8e5" font-size="17">Creative coding &amp; side projects</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="878" height="312" rx="22" fill="none" stroke="url(#spectral)" stroke-opacity=".48"/>
+</svg>
