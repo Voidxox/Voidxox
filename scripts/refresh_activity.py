@@ -9,7 +9,11 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "https://github.com/Voidxox"
-PROJECTS = (("void-pulse", "Void Pulse"), ("coast-flight", "Coast Flight"))
+PROJECTS = (
+    ("key-combo", "KeyCombo"),
+    ("void-pulse", "Void Pulse"),
+    ("coast-flight", "Coast Flight"),
+)
 PALETTE = ("#e2ceb0", "#efad88", "#db6845", "#ae3424", "#711910")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
@@ -153,9 +157,12 @@ def recent_commits():
         '<thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>',
         '<tbody>',
     ]
-    for index, (_, day, project, repo_url, url, subject) in enumerate(sorted(rows, reverse=True), start=1):
+    for index, (_, day, project, repo_url, url, subject) in enumerate(sorted(rows, reverse=True)[:4], start=1):
         filename = f"commit-{index:02}.svg"
-        accent = "#a32218" if project == "Void Pulse" else "#3b251f"
+        accent = {
+            "KeyCombo": "#711910",
+            "Void Pulse": "#a32218",
+        }.get(project, "#3b251f")
         assets[filename] = commit_panel(project, day, subject, accent)
         alt = escape(f"{project} · {day} · {subject}")
         panels.append(f'<p><a href="{url}"><img src="./assets/{filename}" alt="{alt}" width="100%" /></a></p>')

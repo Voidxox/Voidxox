@@ -14,12 +14,17 @@
 
 <table width="100%">
   <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
+      <a href="https://github.com/Voidxox/key-combo"><img src="./assets/panel-key-combo.jpg" alt="机械键盘、双轴磁带和声波的漫画分镜" width="100%"><br><strong>KeyCombo ↗</strong></a>
+      <p>面向编码心流的 Windows 桌面乐器，把真实机械轴声学、逐字动态歌词与专注磁带融于无感浮窗。</p>
+      <code>Tauri</code> <code>Rust</code> <code>Web Audio</code>
+    </td>
+    <td width="33%" valign="top">
       <a href="https://github.com/Voidxox/void-pulse"><img src="./assets/panel-void-pulse.jpg" alt="扬声器和声波的漫画分镜" width="100%"><br><strong>Void Pulse ↗</strong></a>
       <p>六种主题的音乐可视化播放器，把声音变成频谱、粒子和三维场景。</p>
       <code>Three.js</code> <code>Web Audio</code>
     </td>
-    <td width="50%" valign="top">
+    <td width="34%" valign="top">
       <a href="https://github.com/Voidxox/coast-flight"><img src="./assets/panel-coast-flight.jpg" alt="城市、河流和航迹的漫画分镜" width="100%"><br><strong>Coast Flight ↗</strong></a>
       <p>基于卫星影像和高程地形的成都低空三维地图，支持浏览空域和讲评航迹。</p>
       <code>3D Terrain</code> <code>Satellite Imagery</code>
@@ -53,10 +58,10 @@
 
 <!-- recent-commits:start -->
 
-<p><a href="https://github.com/Voidxox/void-pulse/commit/f6dc016ba00cfc5fb60b04950935765dbfaf6055"><img src="./assets/commit-01.svg" alt="Void Pulse · 2026-11-24 · chore: sync local changes before cross-device handoff" width="100%" /></a></p>
-<p><a href="https://github.com/Voidxox/coast-flight/commit/d0991f0f21526e02c41bf53f57db75f92e380b85"><img src="./assets/commit-02.svg" alt="Coast Flight · 2026-09-10 · 更新 README 为成都市区低空培训" width="100%" /></a></p>
-<p><a href="https://github.com/Voidxox/coast-flight/commit/cab0f18dd122d9dac888a8231061b1dcc1e91ada"><img src="./assets/commit-03.svg" alt="Coast Flight · 2026-09-10 · &quot;成都市区低空空域数字孪生培训初版&quot;" width="100%" /></a></p>
-<p><a href="https://github.com/Voidxox/void-pulse/commit/82efb3ff5b6550cb4ef056229eb6571e047911b3"><img src="./assets/commit-04.svg" alt="Void Pulse · 2026-08-10 · Ignore Vercel local config and keep Void Pulse branding ready for deploy" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/key-combo/commit/abdc2ce814325c2cdcc62735dbd024d4192c79d6"><img src="./assets/commit-01.svg" alt="KeyCombo · 2026-12-17 · feat: release v4.0.0 with ghost mode, native drag engine, adaptive au…" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/coast-flight/commit/3f0db2b08b70ccbf80d437ea0a4e01b41594f143"><img src="./assets/commit-02.svg" alt="Coast Flight · 2026-12-17 · feat: 升级飞行模拟深度体验与课目讲评" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/coast-flight/commit/77a7c32192e2ea09f025ebdd3b2010a5982904fc"><img src="./assets/commit-03.svg" alt="Coast Flight · 2026-12-16 · 精细打磨全套交互界面、航电视觉系统与字体色彩质感" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/key-combo/commit/be7ee936faec04cf6244ddaccece1ee9aa865ba2"><img src="./assets/commit-04.svg" alt="KeyCombo · 2026-12-09 · feat: polish lyrics, audio engine, and sharing cards" width="100%" /></a></p>
 
 <details>
 <summary>展开提交记录文字版</summary>
@@ -64,10 +69,10 @@
 <table width="100%">
 <thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>
 <tbody>
-<tr><td>2026-11-24</td><td><a href="https://github.com/Voidxox/void-pulse/commits/main">Void Pulse</a></td><td><a href="https://github.com/Voidxox/void-pulse/commit/f6dc016ba00cfc5fb60b04950935765dbfaf6055">chore: sync local changes before cross-device handoff</a></td></tr>
-<tr><td>2026-09-10</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/d0991f0f21526e02c41bf53f57db75f92e380b85">更新 README 为成都市区低空培训</a></td></tr>
-<tr><td>2026-09-10</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/cab0f18dd122d9dac888a8231061b1dcc1e91ada">&quot;成都市区低空空域数字孪生培训初版&quot;</a></td></tr>
-<tr><td>2026-08-10</td><td><a href="https://github.com/Voidxox/void-pulse/commits/main">Void Pulse</a></td><td><a href="https://github.com/Voidxox/void-pulse/commit/82efb3ff5b6550cb4ef056229eb6571e047911b3">Ignore Vercel local config and keep Void Pulse branding ready for deploy</a></td></tr>
+<tr><td>2026-12-17</td><td><a href="https://github.com/Voidxox/key-combo/commits/main">KeyCombo</a></td><td><a href="https://github.com/Voidxox/key-combo/commit/abdc2ce814325c2cdcc62735dbd024d4192c79d6">feat: release v4.0.0 with ghost mode, native drag engine, adaptive au…</a></td></tr>
+<tr><td>2026-12-17</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/3f0db2b08b70ccbf80d437ea0a4e01b41594f143">feat: 升级飞行模拟深度体验与课目讲评</a></td></tr>
+<tr><td>2026-12-16</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/77a7c32192e2ea09f025ebdd3b2010a5982904fc">精细打磨全套交互界面、航电视觉系统与字体色彩质感</a></td></tr>
+<tr><td>2026-12-09</td><td><a href="https://github.com/Voidxox/key-combo/commits/main">KeyCombo</a></td><td><a href="https://github.com/Voidxox/key-combo/commit/be7ee936faec04cf6244ddaccece1ee9aa865ba2">feat: polish lyrics, audio engine, and sharing cards</a></td></tr>
 </tbody>
 </table>
 
