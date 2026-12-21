@@ -58,10 +58,10 @@
 
 <!-- recent-commits:start -->
 
-<p><a href="https://github.com/Voidxox/key-combo/commit/abdc2ce814325c2cdcc62735dbd024d4192c79d6"><img src="./assets/commit-01.svg" alt="KeyCombo · 2026-12-17 · feat: release v4.0.0 with ghost mode, native drag engine, adaptive au…" width="100%" /></a></p>
-<p><a href="https://github.com/Voidxox/coast-flight/commit/3f0db2b08b70ccbf80d437ea0a4e01b41594f143"><img src="./assets/commit-02.svg" alt="Coast Flight · 2026-12-17 · feat: 升级飞行模拟深度体验与课目讲评" width="100%" /></a></p>
-<p><a href="https://github.com/Voidxox/coast-flight/commit/77a7c32192e2ea09f025ebdd3b2010a5982904fc"><img src="./assets/commit-03.svg" alt="Coast Flight · 2026-12-16 · 精细打磨全套交互界面、航电视觉系统与字体色彩质感" width="100%" /></a></p>
-<p><a href="https://github.com/Voidxox/key-combo/commit/be7ee936faec04cf6244ddaccece1ee9aa865ba2"><img src="./assets/commit-04.svg" alt="KeyCombo · 2026-12-09 · feat: polish lyrics, audio engine, and sharing cards" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/key-combo/commit/e7197c0546ae562bb223f162f67acc765517de38"><img src="./assets/commit-01.svg" alt="KeyCombo · 2026-12-18 · backup: working copy of main from void-work" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/key-combo/commit/abdc2ce814325c2cdcc62735dbd024d4192c79d6"><img src="./assets/commit-02.svg" alt="KeyCombo · 2026-12-17 · feat: release v4.0.0 with ghost mode, native drag engine, adaptive au…" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/coast-flight/commit/3f0db2b08b70ccbf80d437ea0a4e01b41594f143"><img src="./assets/commit-03.svg" alt="Coast Flight · 2026-12-17 · feat: 升级飞行模拟深度体验与课目讲评" width="100%" /></a></p>
+<p><a href="https://github.com/Voidxox/coast-flight/commit/77a7c32192e2ea09f025ebdd3b2010a5982904fc"><img src="./assets/commit-04.svg" alt="Coast Flight · 2026-12-16 · 精细打磨全套交互界面、航电视觉系统与字体色彩质感" width="100%" /></a></p>
 
 <details>
 <summary>展开提交记录文字版</summary>
@@ -69,10 +69,10 @@
 <table width="100%">
 <thead><tr><th align="left">日期</th><th align="left">项目</th><th align="left">提交</th></tr></thead>
 <tbody>
+<tr><td>2026-12-18</td><td><a href="https://github.com/Voidxox/key-combo/commits/main">KeyCombo</a></td><td><a href="https://github.com/Voidxox/key-combo/commit/e7197c0546ae562bb223f162f67acc765517de38">backup: working copy of main from void-work</a></td></tr>
 <tr><td>2026-12-17</td><td><a href="https://github.com/Voidxox/key-combo/commits/main">KeyCombo</a></td><td><a href="https://github.com/Voidxox/key-combo/commit/abdc2ce814325c2cdcc62735dbd024d4192c79d6">feat: release v4.0.0 with ghost mode, native drag engine, adaptive au…</a></td></tr>
 <tr><td>2026-12-17</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/3f0db2b08b70ccbf80d437ea0a4e01b41594f143">feat: 升级飞行模拟深度体验与课目讲评</a></td></tr>
 <tr><td>2026-12-16</td><td><a href="https://github.com/Voidxox/coast-flight/commits/main">Coast Flight</a></td><td><a href="https://github.com/Voidxox/coast-flight/commit/77a7c32192e2ea09f025ebdd3b2010a5982904fc">精细打磨全套交互界面、航电视觉系统与字体色彩质感</a></td></tr>
-<tr><td>2026-12-09</td><td><a href="https://github.com/Voidxox/key-combo/commits/main">KeyCombo</a></td><td><a href="https://github.com/Voidxox/key-combo/commit/be7ee936faec04cf6244ddaccece1ee9aa865ba2">feat: polish lyrics, audio engine, and sharing cards</a></td></tr>
 </tbody>
 </table>
 
