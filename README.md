@@ -4,9 +4,9 @@
 
 # Voidxox
 
-**前端工程师 · 创意编程**
+**前端工程师 · 全栈与 AI 工程化 · 创意编程**
 
-我用代码做交互界面、音乐可视化和三维地图。
+我用代码做交互界面、全栈应用、工程化工具、音乐可视化和三维地图。
 
 [精选项目](#精选项目)　/　[技术栈](#技术栈)　/　[贡献概览](#贡献概览)　/　[最近提交](#最近提交)
 
@@ -32,16 +32,19 @@
   </tr>
 </table>
 
+- **[AI Engineering Guardrails ↗](https://github.com/Voidxox/ai-engineering-guardrails)** · 面向真实业务仓库的 AI 辅助开发工程约束、8 阶段检查清单（78 项）与零依赖 Vue SFC 构建期 AST 门禁。`Engineering Guardrails` `AST` `Workflow`
+
 ## 技术栈
 
 <table width="100%">
   <thead>
-    <tr><th width="50%" align="left">前端开发</th><th width="50%" align="left">图形与音频</th></tr>
+    <tr><th width="36%" align="left">前端与全栈</th><th width="34%" align="left">数据与自托管</th><th width="30%" align="left">图形与音频</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>TypeScript</code> · <code>Vue</code> · <code>React</code> · <code>Vite</code></td>
-      <td><code>Three.js</code> · <code>Web Audio</code></td>
+      <td><code>TypeScript</code> · <code>Vue</code> · <code>React</code> · <code>Next.js</code> · <code>Vite</code></td>
+      <td><code>PostgreSQL</code> · <code>Redis</code> · <code>Docker</code> · <code>Nginx</code></td>
+      <td><code>CesiumJS</code> · <code>Three.js</code> · <code>Web Audio</code></td>
     </tr>
   </tbody>
 </table>
